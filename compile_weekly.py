@@ -7,7 +7,9 @@ import subprocess
 from datetime import datetime
 import vault_sync
 
-DASHBOARD_ENV = r'c:\AI_Workspace\Obsidian\Avi\sovereign-dashboard\.env'
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PARENT_DIR = os.path.dirname(SCRIPT_DIR)
+DASHBOARD_ENV = os.path.join(SCRIPT_DIR, 'sovereign-dashboard', '.env') if os.path.exists(os.path.join(SCRIPT_DIR, 'sovereign-dashboard', '.env')) else os.path.join(PARENT_DIR, 'sovereign-dashboard', '.env')
 
 def get_env_keys():
     deepseek_key = None
@@ -91,9 +93,9 @@ def main():
     print("      DEDICATED WEEKLY BRIEFING COMPILER          ")
     print("==================================================")
     
-    dossier_dir = r"C:\AI_Workspace\Obsidian\Avi\Automated_Intel_Dossiers\🗞️_Daily_Radar"
-    weekly_dir = r"C:\AI_Workspace\Obsidian\Avi\Automated_Intel_Dossiers\🗓️Weekly_Intel_Brief"
-    backup_dir = r"C:\AI_Workspace\Obsidian\Avi\Automated_Intel_Dossiers\🗓️_Weekly_Briefings"
+    dossier_dir = os.path.join(SCRIPT_DIR, "Automated_Intel_Dossiers", "🗞️_Daily_Radar") if os.path.exists(os.path.join(SCRIPT_DIR, "Automated_Intel_Dossiers", "🗞️_Daily_Radar")) else os.path.join(PARENT_DIR, "Automated_Intel_Dossiers", "🗞️_Daily_Radar")
+    weekly_dir = os.path.join(SCRIPT_DIR, "Automated_Intel_Dossiers", "🗓️Weekly_Intel_Brief") if os.path.exists(os.path.join(SCRIPT_DIR, "Automated_Intel_Dossiers", "🗓️Weekly_Intel_Brief")) else os.path.join(PARENT_DIR, "Automated_Intel_Dossiers", "🗓️Weekly_Intel_Brief")
+    backup_dir = os.path.join(SCRIPT_DIR, "Automated_Intel_Dossiers", "🗓️_Weekly_Briefings") if os.path.exists(os.path.join(SCRIPT_DIR, "Automated_Intel_Dossiers", "🗓️_Weekly_Briefings")) else os.path.join(PARENT_DIR, "Automated_Intel_Dossiers", "🗓️_Weekly_Briefings")
     
     for directory in [weekly_dir, backup_dir]:
         if not os.path.exists(directory):

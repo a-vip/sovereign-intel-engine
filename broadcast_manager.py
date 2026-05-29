@@ -7,7 +7,9 @@ from mastodon import Mastodon
 # Configuration
 MASTODON_SERVER = 'https://mastodon.social'
 MASTODON_TOKEN = os.getenv('MASTODON_API_TOKEN', 'C1rXydWR6iLfHoqqVoUlFwDE14dFKupVdYEMKO4f6os')
-BASE_DIR = r'C:\AI_Workspace\Obsidian\Avi\Advocacy_Outbound'
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PARENT_DIR = os.path.dirname(SCRIPT_DIR)
+BASE_DIR = os.path.join(SCRIPT_DIR, 'Advocacy_Outbound') if os.path.exists(os.path.join(SCRIPT_DIR, 'Advocacy_Outbound')) else os.path.join(PARENT_DIR, 'Advocacy_Outbound')
 QUEUE_DIR = os.path.join(BASE_DIR, 'Broadcast_Queue')
 ARCHIVE_DIR = os.path.join(BASE_DIR, 'Broadcast_Archive')
 

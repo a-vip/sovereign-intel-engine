@@ -3,7 +3,9 @@ import requests
 import json
 from datetime import datetime
 
-VAULT_PATH = r'C:\AI_Workspace\Obsidian\Avi'
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PARENT_DIR = os.path.dirname(SCRIPT_DIR)
+VAULT_PATH = SCRIPT_DIR if os.path.exists(os.path.join(SCRIPT_DIR, 'Automated_Intel_Dossiers')) else PARENT_DIR
 DASHBOARD_URL = "https://app.sovdash.com/api/vault"
 TOKEN = os.getenv("DASHBOARD_API_TOKEN", "v_intel_bc325a17")
 

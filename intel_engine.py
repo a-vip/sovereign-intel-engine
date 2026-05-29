@@ -21,8 +21,10 @@ if sys.stdout.encoding != 'utf-8':
         pass
 
 # Configuration paths
-CONFIG_PATH = r'c:\AI_Workspace\Obsidian\Avi\intel_sources.json'
-DASHBOARD_ENV = r'c:\AI_Workspace\Obsidian\Avi\sovereign-dashboard\.env'
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+PARENT_DIR = os.path.dirname(SCRIPT_DIR)
+CONFIG_PATH = os.path.join(SCRIPT_DIR, 'intel_sources.json') if os.path.exists(os.path.join(SCRIPT_DIR, 'intel_sources.json')) else os.path.join(PARENT_DIR, 'intel_sources.json')
+DASHBOARD_ENV = os.path.join(SCRIPT_DIR, 'sovereign-dashboard', '.env') if os.path.exists(os.path.join(SCRIPT_DIR, 'sovereign-dashboard', '.env')) else os.path.join(PARENT_DIR, 'sovereign-dashboard', '.env')
 
 def get_env_keys():
     deepseek_key = None
@@ -373,7 +375,7 @@ def push_to_dashboard(findings, config, target_date=None):
     api_config = config.get('dashboard_api')
     run_date = target_date or datetime.now().strftime('%Y-%m-%d')
     
-    static_data_dir = r"c:\AI_Workspace\Obsidian\Avi\sovereign-dashboard\public\data"
+    static_data_dir = os.path.join(SCRIPT_DIR, "sovereign-dashboard", "public", "data") if os.path.exists(os.path.join(SCRIPT_DIR, "sovereign-dashboard", "public", "data")) else os.path.join(PARENT_DIR, "sovereign-dashboard", "public", "data")
     try:
         if not os.path.exists(static_data_dir):
             os.makedirs(static_data_dir)
@@ -490,9 +492,9 @@ def generate_weekly_briefing(target_date=None):
     print("       WEEKLY INTEL COMPILER: AI SYNTHESIS        ")
     print("==================================================")
     
-    dossier_dir = r"C:\AI_Workspace\Obsidian\Avi\Automated_Intel_Dossiers\🗞️_Daily_Radar"
-    weekly_dir = r"C:\AI_Workspace\Obsidian\Avi\Automated_Intel_Dossiers\🗓️Weekly_Intel_Brief"
-    backup_dir = r"C:\AI_Workspace\Obsidian\Avi\Automated_Intel_Dossiers\🗓️_Weekly_Briefings"
+    dossier_dir = os.path.join(SCRIPT_DIR, "Automated_Intel_Dossiers", "🗞️_Daily_Radar") if os.path.exists(os.path.join(SCRIPT_DIR, "Automated_Intel_Dossiers", "🗞️_Daily_Radar")) else os.path.join(PARENT_DIR, "Automated_Intel_Dossiers", "🗞️_Daily_Radar")
+    weekly_dir = os.path.join(SCRIPT_DIR, "Automated_Intel_Dossiers", "🗓️Weekly_Intel_Brief") if os.path.exists(os.path.join(SCRIPT_DIR, "Automated_Intel_Dossiers", "🗓️Weekly_Intel_Brief")) else os.path.join(PARENT_DIR, "Automated_Intel_Dossiers", "🗓️Weekly_Intel_Brief")
+    backup_dir = os.path.join(SCRIPT_DIR, "Automated_Intel_Dossiers", "🗓️_Weekly_Briefings") if os.path.exists(os.path.join(SCRIPT_DIR, "Automated_Intel_Dossiers", "🗓️_Weekly_Briefings")) else os.path.join(PARENT_DIR, "Automated_Intel_Dossiers", "🗓️_Weekly_Briefings")
     
     for directory in [weekly_dir, backup_dir]:
         if not os.path.exists(directory):
