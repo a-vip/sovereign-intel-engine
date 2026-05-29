@@ -1,0 +1,76 @@
+{
+  "rss_feeds": [
+    {
+      "name": "ReliefWeb (OCHA)",
+      "url": "https://reliefweb.int/updates/rss.xml"
+    },
+    {
+      "name": "Human Rights Watch (All News)",
+      "url": "https://www.hrw.org/rss"
+    },
+    {
+      "name": "Tech Workers Coalition",
+      "url": "https://news.techworkerscoalition.org/feed.xml"
+    },
+    {
+      "name": "Democracy Now!",
+      "url": "https://www.democracynow.org/headlines.rss"
+    },
+    {
+      "name": "EFF Updates",
+      "url": "https://www.eff.org/rss/updates.xml"
+    },
+    {
+      "name": "GDACS Disasters",
+      "url": "https://www.gdacs.org/xml/rss.xml"
+    },
+    {
+      "name": "FT Global Economy",
+      "url": "https://www.ft.com/global-economy?format=rss"
+    },
+    {
+      "name": "Wired Security & Tech",
+      "url": "https://www.wired.com/feed/category/security/latest/rss"
+    }
+  ],
+  "keywords": [
+    "LAWS",
+    "Project Nimbus",
+    "IHL",
+    "Autonomous Weapons",
+    "Google Cloud",
+    "AWS",
+    "Complicity",
+    "Apartheid",
+    "Humanitarian Law",
+    "Targeting",
+    "Palantir",
+    "ICE",
+    "NEST",
+    "DHS",
+    "surveillance",
+    "facial recognition",
+    "biometric",
+    "spying",
+    "monitoring",
+    "lethal autonomous",
+    "Clearview AI",
+    "Lavender AI",
+    "automated targeting",
+    "algorithmic warfare",
+    "military AI",
+    "killer robots",
+    "AI safety",
+    "AI governance",
+    "AI policy",
+    "AI regulations"
+  ],
+  "output_paths": {
+    "dossier_dir": "C:\\AI_Workspace\\Obsidian\\Avi\\Automated_Intel_Dossiers\\🗞️_Daily_Radar",
+    "broadcast_queue": "C:\\AI_Workspace\\Obsidian\\Avi\\Advocacy_Outbound\\Broadcast_Queue"
+  },
+  "dashboard_api": {
+    "url": "https://app.sovdash.com/api/events",
+    "token": "v_intel_bc325a17"
+  }
+}
