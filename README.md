@@ -85,3 +85,19 @@ graph TD
 
 ## ⚖️ License
 MIT License. Created for the Sovereign Algorithms Campaign.
+
+---
+
+## 👨‍💻 About the Creator
+This crawler and sync daemon suite was designed and built by **Avi Perera**.
+*   🌐 **Personal Website**: [aviperera.com](https://aviperera.com)
+*   🚀 **Enterprise Platform**: [sovdash.com](https://sovdash.com) (Sovereign Intel Platform)
+
+---
+
+## 💖 Support the Project
+If this intelligence harvester or weekly briefing crawler has streamlined your OSINT workflows, consider showing your support:
+
+*   ☕ **Buy Me a Coffee**: [buymeacoffee.com/aviperera](https://www.buymeacoffee.com/aviperera)
+*   🎗️ **Patreon**: [patreon.com/aviperera](https://www.patreon.com/aviperera)
+*   ⭐ **GitHub Sponsors**: Star this repository or sponsor directly via [GitHub Sponsors](https://github.com/sponsors/avi-perera)!
